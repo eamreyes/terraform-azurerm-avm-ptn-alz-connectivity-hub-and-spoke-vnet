@@ -38,6 +38,7 @@ locals {
       parent_id                         = coalesce(hub_network_value.virtual_network_gateways.vpn.parent_id, hub_network_value.hub_virtual_network.parent_id, hub_network_value.default_parent_id)
       tags                              = coalesce(hub_network_value.virtual_network_gateways.vpn.tags, var.tags, {})
       ip_configurations                 = local.virtual_network_gateways_vpn_ip_configurations[hub_network_key]
+      vpn_active_active_enabled         = hub_network_value.virtual_network_gateways.vpn.vpn_active_active_enabled
       sku                               = hub_network_value.virtual_network_gateways.vpn.sku
       virtual_network_gateway = merge({
         location = hub_network_value.location
